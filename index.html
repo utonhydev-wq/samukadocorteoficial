@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Samuka's Barbearia — Barbeiro no Jardim Jordão, Jaboatão dos Guararapes</title>
+    <meta
+      name="description"
+      content="Samuka's Barbearia no Jardim Jordão, Jaboatão dos Guararapes - PE. Corte, barba, pigmentação, luzes, reflexo, coloração e platinado (nevou) por ordem de chegada, de terça a sábado das 09h às 18h30."
+    />
+    <meta name="theme-color" content="#140C09" id="theme-color-meta" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="/logo-samukas.jpg" />
+    <link rel="apple-touch-icon" href="/logo-samukas.jpg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Samuka's Barbearia" />
+    <meta
+      property="og:title"
+      content="Samuka's Barbearia — Barbeiro no Jardim Jordão, Jaboatão dos Guararapes"
+    />
+    <meta
+      property="og:description"
+      content="Corte, barba, só cantinho, pigmentação, luzes, reflexo, coloração e platinado (nevou). Atendimento por ordem de chegada na Rua do Sol, Nº 26 — Jardim Jordão."
+    />
+    <meta property="og:image" content="/logo-samukas.jpg" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Samuka's Barbearia — Barbeiro no Jardim Jordão, Jaboatão dos Guararapes"
+    />
+    <meta
+      name="twitter:description"
+      content="Corte, barba, pigmentação e química masculina por ordem de chegada. Terça a Sábado, 09:00 às 18:30 no Jardim Jordão."
+    />
+    <meta name="twitter:image" content="/logo-samukas.jpg" />
+
+    <!-- Google Fonts: Playfair Display (Editorial Serif) + Plus Jakarta Sans (Clean UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Anti-flash theme restoration (Dark mode is default on first visit) -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('samukas-theme-pref');
+          var isLight = saved === 'light';
+          if (isLight) {
+            document.documentElement.classList.remove('dark');
+            var meta = document.getElementById('theme-color-meta');
+            if (meta) meta.setAttribute('content', '#FAF7F2');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Structured Data (JSON-LD BarberShop — strictly real business information) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BarberShop",
+        "name": "Samuka's Barbearia",
+        "description": "Barbearia masculina clássica e contemporânea no Jardim Jordão, Jaboatão dos Guararapes - PE. Atendimento exclusivamente por ordem de chegada.",
+        "telephone": "+5581987791397",
+        "image": "/logo-samukas.jpg",
+        "logo": "/logo-samukas.jpg",
+        "priceRange": "R$ 10 - R$ 80",
+        "currenciesAccepted": "BRL",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Rua do Sol, Nº 26",
+          "addressLocality": "Jaboatão dos Guararapes",
+          "addressRegion": "PE",
+          "postalCode": "54320-320",
+          "addressCountry": "BR"
+        },
+        "areaServed": {
+          "@type": "Place",
+          "name": "Jardim Jordão, Jaboatão dos Guararapes - PE"
+        },
+        "hasMap": "https://maps.app.goo.gl/Na2qLiD3frcEfKML8",
+        "sameAs": [
+          "https://www.instagram.com/samukadocorteoficial?igshid=MzNlNGNkZWQ4Mg%3D%3D"
+        ],
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday"
+            ],
+            "opens": "09:00",
+            "closes": "18:30"
+          }
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Tabela Oficial de Serviços",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "Corte" },
+              "price": "30.00",
+              "priceCurrency": "BRL"
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "Barba" },
+              "price": "10.00",
+              "priceCurrency": "BRL"
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "Só cantinho" },
+              "price": "10.00",
+              "priceCurrency": "BRL"
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "Corte + Pigmento" },
+              "price": "40.00",
+              "priceCurrency": "BRL"
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "Luzes + corte" },
+              "price": "70.00",
+              "priceCurrency": "BRL"
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "Reflexo + corte" },
+              "price": "75.00",
+              "priceCurrency": "BRL"
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "Coloração + corte" },
+              "price": "75.00",
+              "priceCurrency": "BRL"
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "Platinado + corte (Nevou)" },
+              "price": "80.00",
+              "priceCurrency": "BRL"
+            }
+          ]
+        }
+      }
+    </script>
+  </head>
+  <body class="bg-[#FAF7F2] text-[#1C120E] dark:bg-[#140C09] dark:text-[#F5EFE4] antialiased selection:bg-[#A68238]/25 dark:selection:bg-[#E3D29A]/25">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

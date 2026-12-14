@@ -1,0 +1,6 @@
+{
+  "name": "Samuka's Barbearia",
+  "description": "Barbearia masculina clássica e contemporânea no Jardim Jordão, Jaboatão dos Guararapes - PE. Corte, barba, pigmentação, luzes, reflexo, coloração e platinado (nevou) por ordem de chegada.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
