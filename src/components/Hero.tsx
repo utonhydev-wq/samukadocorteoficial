@@ -79,7 +79,7 @@ export function Hero({ liveStatus }: HeroProps) {
                 href={BUSINESS.links.maps}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 w-full sm:w-auto min-h-[48px] px-4 sm:px-5 py-3.5 rounded-xl border border-[#D8CEBF] dark:border-[#3D2A22] bg-[#FFFFFF] dark:bg-[#1E130F] text-[#1C120E] dark:text-[#F5EFE4] hover:border-[#A68238] dark:hover:border-[#E3D29A] text-sm font-semibold text-center leading-snug box-border overflow-hidden transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A68238] dark:focus-visible:outline-[#E3D29A]"
+                className="flex items-center justify-center gap-2.5 w-full sm:w-auto min-h-[48px] px-5 py-3.5 rounded-xl border border-[#D8CEBF] dark:border-[#3D2A22] bg-[#FFFFFF] dark:bg-[#1E130F] text-[#1C120E] dark:text-[#F5EFE4] hover:border-[#A68238] dark:hover:border-[#E3D29A] text-sm font-semibold text-center leading-snug box-border overflow-hidden transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A68238] dark:focus-visible:outline-[#E3D29A]"
               >
                 <GoogleMapsIcon className="h-[18px] w-[18px] text-[#A68238] dark:text-[#E3D29A] shrink-0" />
                 <span>Como Chegar</span>
@@ -89,7 +89,7 @@ export function Hero({ liveStatus }: HeroProps) {
                 href={BUSINESS.links.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 w-full sm:w-auto min-h-[48px] px-4 sm:px-5 py-3.5 rounded-xl border border-transparent bg-[#F2ECE1] dark:bg-[#251813] text-[#1C120E] dark:text-[#F5EFE4] hover:border-[#A68238]/60 dark:hover:border-[#E3D29A]/50 text-sm font-medium text-center leading-snug box-border overflow-hidden transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A68238] dark:focus-visible:outline-[#E3D29A]"
+                className="flex items-center justify-center gap-2.5 w-full sm:w-auto min-h-[48px] px-5 py-3.5 rounded-xl border border-transparent bg-[#F2ECE1] dark:bg-[#251813] text-[#1C120E] dark:text-[#F5EFE4] hover:border-[#A68238]/60 dark:hover:border-[#E3D29A]/50 text-sm font-medium text-center leading-snug box-border overflow-hidden transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A68238] dark:focus-visible:outline-[#E3D29A]"
               >
                 <InstagramIcon className="h-[18px] w-[18px] text-[#A68238] dark:text-[#E3D29A] shrink-0" />
                 <span>{BUSINESS.instagramHandle}</span>
@@ -134,14 +134,19 @@ export function Hero({ liveStatus }: HeroProps) {
                     <BarberToolsLineArt className="h-full w-full opacity-65 dark:opacity-50" />
                   </div>
 
-                  <div className="relative z-10 animate-emblem-breathe rounded-full p-1.5 ring-1 ring-[#A68238]/55 dark:ring-[#E3D29A]/50 bg-[#FAF7F2] dark:bg-[#140C09]">
+                  <div className="relative z-10 animate-emblem-breathe rounded-full p-1.5 ring-1 ring-[#C9A44C]/40 bg-[#FAF7F2] dark:bg-[#140C09]">
                     <img
                       src={BUSINESS.logoSrc}
-                      alt={`Emblema oficial da ${BUSINESS.name}`}
+                      alt={BUSINESS.name}
                       width={196}
                       height={196}
                       referrerPolicy="no-referrer"
-                      className="h-40 w-40 sm:h-48 sm:w-48 rounded-full aspect-square bg-[#1C0E0A] p-2.5 object-contain ring-1 ring-[#C9A44C]/55"
+                      onError={(e) => {
+                        if (!e.currentTarget.src.endsWith(BUSINESS.logoFallbackSrc)) {
+                          e.currentTarget.src = BUSINESS.logoFallbackSrc;
+                        }
+                      }}
+                      className="h-40 w-40 sm:h-48 sm:w-48 rounded-full aspect-square bg-[#1C0E0A] p-2.5 overflow-hidden object-contain ring-1 ring-[#C9A44C]/40"
                     />
                   </div>
                 </div>

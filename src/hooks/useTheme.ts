@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 
 export type ThemeMode = 'light' | 'dark';
 
-const STORAGE_KEY = 'samukas-theme-pref';
+const STORAGE_KEY = 'samukas-theme-v3';
 const LIGHT_THEME_COLOR = '#FAF7F2';
 const DARK_THEME_COLOR = '#140C09';
 

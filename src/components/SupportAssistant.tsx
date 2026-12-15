@@ -43,11 +43,14 @@ export function SupportAssistant({ liveStatus }: SupportAssistantProps) {
   useEffect(() => {
     if (!isOpen) return;
     const container = scrollContainerRef.current;
-    if (container) {
+    if (!container) return;
+    if (messages.length > 1) {
       container.scrollTo({
         top: container.scrollHeight,
         behavior: 'smooth',
       });
+    } else {
+      container.scrollTop = 0;
     }
   }, [messages, isOpen]);
 
@@ -142,11 +145,16 @@ export function SupportAssistant({ liveStatus }: SupportAssistantProps) {
             <div className="flex items-center gap-2.5 min-w-0">
               <img
                 src={BUSINESS.logoSrc}
-                alt={`Logo ${BUSINESS.name}`}
+                alt={BUSINESS.name}
                 width={32}
                 height={32}
                 referrerPolicy="no-referrer"
-                className="h-8 w-8 rounded-full aspect-square bg-[#1C0E0A] p-0.5 object-contain ring-1 ring-[#C9A44C]/60 shrink-0"
+                onError={(e) => {
+                  if (!e.currentTarget.src.endsWith(BUSINESS.logoFallbackSrc)) {
+                    e.currentTarget.src = BUSINESS.logoFallbackSrc;
+                  }
+                }}
+                className="h-8 w-8 rounded-full aspect-square bg-[#1C0E0A] p-1 overflow-hidden object-contain ring-1 ring-[#C9A44C]/40 shrink-0"
               />
               <div className="min-w-0">
                 <p className="text-[13px] font-semibold leading-tight text-[#FAF7F2] dark:text-[#F5EFE4]">

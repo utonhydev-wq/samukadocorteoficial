@@ -80,13 +80,18 @@ export function Header({ isDark, onToggleTheme, liveStatus }: HeaderProps) {
           >
             <img
               src={BUSINESS.logoSrc}
-              alt={`Logo oficial ${BUSINESS.name}`}
+              alt={BUSINESS.name}
               width={40}
               height={40}
               referrerPolicy="no-referrer"
-              className="h-9 w-9 sm:h-10 sm:w-10 rounded-full aspect-square bg-[#1C0E0A] p-1 object-contain ring-1 ring-[#C9A44C]/60 shrink-0"
+              onError={(e) => {
+                if (!e.currentTarget.src.endsWith(BUSINESS.logoFallbackSrc)) {
+                  e.currentTarget.src = BUSINESS.logoFallbackSrc;
+                }
+              }}
+              className="h-9 w-9 sm:h-10 sm:w-10 rounded-full aspect-square bg-[#1C0E0A] p-1 overflow-hidden object-contain ring-1 ring-[#C9A44C]/40 shrink-0"
             />
-            <span className="font-editorial text-[17px] sm:text-[19px] font-semibold tracking-[-0.015em] text-[#1C120E] dark:text-[#F5EFE4] leading-none whitespace-nowrap">
+            <span className="font-editorial text-[clamp(1rem,4.3vw,1.1875rem)] font-semibold tracking-[-0.015em] text-[#1C120E] dark:text-[#F5EFE4] leading-none whitespace-nowrap">
               {BUSINESS.name}
             </span>
           </a>

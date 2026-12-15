@@ -11,11 +11,16 @@ export function Footer() {
             <a href="#inicio" className="inline-flex items-center gap-3">
               <img
                 src={BUSINESS.logoSrc}
-                alt={`Logo ${BUSINESS.name}`}
+                alt={BUSINESS.name}
                 width={44}
                 height={44}
                 referrerPolicy="no-referrer"
-                className="h-11 w-11 rounded-full aspect-square bg-[#1C0E0A] p-1 object-contain ring-1 ring-[#C9A44C]/60 shrink-0"
+                onError={(e) => {
+                  if (!e.currentTarget.src.endsWith(BUSINESS.logoFallbackSrc)) {
+                    e.currentTarget.src = BUSINESS.logoFallbackSrc;
+                  }
+                }}
+                className="h-11 w-11 rounded-full aspect-square bg-[#1C0E0A] p-1 overflow-hidden object-contain ring-1 ring-[#C9A44C]/40 shrink-0"
               />
               <span className="font-editorial text-xl font-semibold text-[#1C120E] dark:text-[#F5EFE4]">
                 {BUSINESS.name}
