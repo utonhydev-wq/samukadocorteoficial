@@ -22,32 +22,42 @@ export function Hero({ liveStatus }: HeroProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Editorial Value Proposition & Conversion CTAs */}
           <div className="lg:col-span-7 space-y-6">
-            {/* Live Status Line on mobile/tablet where header badge collapses */}
-            <div className="flex lg:hidden items-center gap-2 text-xs font-medium text-[#1C120E] dark:text-[#F5EFE4]">
-              <span
-                aria-hidden="true"
-                className={`h-2 w-2 rounded-full shrink-0 ${
+            <div>
+              {/* Detailed Live Open/Closed Pill directly above the headline */}
+              <div
+                data-testid="hero-live-status"
+                aria-live="polite"
+                className={`mb-4 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs sm:text-sm font-medium ${
                   liveStatus.isOpen
-                    ? 'bg-[#1D7A46] dark:bg-[#4ADE80] animate-live-dot'
-                    : 'bg-[#B4322A] dark:bg-[#F87171]'
+                    ? 'bg-[#1D7A46]/10 border-[#1D7A46]/30 text-[#14532D] dark:bg-[#22C55E]/12 dark:border-[#4ADE80]/30 dark:text-[#86EFAC]'
+                    : 'bg-[#B4322A]/10 border-[#B4322A]/30 text-[#7F1D1D] dark:bg-[#EF4444]/12 dark:border-[#F87171]/30 dark:text-[#FCA5A5]'
                 }`}
-              />
-              <span>{liveStatus.label}</span>
-            </div>
+              >
+                <span
+                  aria-hidden="true"
+                  className={`h-2 w-2 rounded-full shrink-0 ${
+                    liveStatus.isOpen
+                      ? 'bg-[#1D7A46] dark:bg-[#4ADE80] animate-live-dot'
+                      : 'bg-[#B4322A] dark:bg-[#F87171]'
+                  }`}
+                />
+                <span>{liveStatus.heroLabel}</span>
+              </div>
 
-            <div className="space-y-4">
-              <h1 className="font-editorial text-[clamp(2.2rem,4.6vw,3.85rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-[#1C120E] dark:text-[#F5EFE4] text-balance">
-                Corte preciso, acabamento na régua no Jardim Jordão.
-              </h1>
+              <div className="space-y-4">
+                <h1 className="font-editorial text-[clamp(2.2rem,4.6vw,3.85rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-[#1C120E] dark:text-[#F5EFE4] text-balance">
+                  Corte preciso, acabamento na régua no Jardim Jordão.
+                </h1>
 
-              <p className="max-w-xl text-[15px] sm:text-[17px] leading-[1.65] text-[#5C4D45] dark:text-[#BFB1A1]">
-                Barbearia masculina para corte, barba, pigmentação e química de cor.
-                Atendimento exclusivamente por{' '}
-                <strong className="font-semibold text-[#1C120E] dark:text-[#F5EFE4]">
-                  ordem de chegada
-                </strong>
-                , de terça a sábado, das 09h às 18h30.
-              </p>
+                <p className="max-w-xl text-[15px] sm:text-[17px] leading-[1.65] text-[#5C4D45] dark:text-[#BFB1A1]">
+                  Barbearia masculina para corte, barba, pigmentação e química de cor.
+                  Atendimento exclusivamente por{' '}
+                  <strong className="font-semibold text-[#1C120E] dark:text-[#F5EFE4]">
+                    ordem de chegada
+                  </strong>
+                  , de terça a sábado, das 09h às 18h30.
+                </p>
+              </div>
             </div>
 
             {/* Primary & Secondary Conversion Actions (zero whitespace-nowrap, mobile-safe wrapping) */}

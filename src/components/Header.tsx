@@ -71,46 +71,51 @@ export function Header({ isDark, onToggleTheme, liveStatus }: HeaderProps) {
       </div>
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 sm:h-[72px] items-center justify-between gap-3 md:gap-6">
-          {/* Brand Emblem + Full Name (never truncated with ...) */}
-          <a
-            href="#inicio"
-            onClick={() => setMenuOpen(false)}
-            className="flex items-center gap-2.5 sm:gap-3 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A68238] dark:focus-visible:outline-[#E3D29A] rounded-lg"
-          >
-            <img
-              src={BUSINESS.logoSrc}
-              alt={BUSINESS.name}
-              width={40}
-              height={40}
-              referrerPolicy="no-referrer"
-              onError={(e) => {
-                if (!e.currentTarget.src.endsWith(BUSINESS.logoFallbackSrc)) {
-                  e.currentTarget.src = BUSINESS.logoFallbackSrc;
-                }
-              }}
-              className="h-9 w-9 sm:h-10 sm:w-10 rounded-full aspect-square bg-[#1C0E0A] p-1 overflow-hidden object-contain ring-1 ring-[#C9A44C]/40 shrink-0"
-            />
-            <span className="font-editorial text-[clamp(1rem,4.3vw,1.1875rem)] font-semibold tracking-[-0.015em] text-[#1C120E] dark:text-[#F5EFE4] leading-none whitespace-nowrap">
-              {BUSINESS.name}
-            </span>
-          </a>
+        <div className="flex h-16 sm:h-[72px] items-center justify-between gap-2 sm:gap-4 md:gap-6">
+          {/* Left Block: Brand Emblem + Full Untruncated Name + Compact Live Status Pill */}
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            <a
+              href="#inicio"
+              onClick={() => setMenuOpen(false)}
+              className="flex items-center gap-2 sm:gap-3 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A68238] dark:focus-visible:outline-[#E3D29A] rounded-lg"
+            >
+              <img
+                src={BUSINESS.logoSrc}
+                alt={BUSINESS.name}
+                width={40}
+                height={40}
+                referrerPolicy="no-referrer"
+                onError={(e) => {
+                  if (!e.currentTarget.src.endsWith(BUSINESS.logoFallbackSrc)) {
+                    e.currentTarget.src = BUSINESS.logoFallbackSrc;
+                  }
+                }}
+                className="h-8 w-8 sm:h-10 sm:w-10 rounded-full aspect-square bg-[#1C0E0A] p-1 overflow-hidden object-contain ring-1 ring-[#C9A44C]/40 shrink-0"
+              />
+              <span className="font-editorial text-[clamp(0.92rem,3.8vw,1.1875rem)] font-semibold tracking-[-0.015em] text-[#1C120E] dark:text-[#F5EFE4] leading-none whitespace-nowrap">
+                {BUSINESS.name}
+              </span>
+            </a>
 
-          {/* Live Open/Closed Status (Desktop lg+) */}
-          <div
-            data-testid="header-live-status"
-            className="hidden lg:flex items-center gap-2 text-xs font-medium text-[#1C120E] dark:text-[#F5EFE4] shrink-0"
-            aria-live="polite"
-          >
             <span
-              aria-hidden="true"
-              className={`h-2 w-2 rounded-full shrink-0 ${
+              data-testid="header-live-status"
+              aria-live="polite"
+              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 sm:px-3 py-1 text-xs font-medium shrink-0 leading-none ${
                 liveStatus.isOpen
-                  ? 'bg-[#1D7A46] dark:bg-[#4ADE80] animate-live-dot'
-                  : 'bg-[#B4322A] dark:bg-[#F87171]'
+                  ? 'bg-[#1D7A46]/10 border-[#1D7A46]/30 text-[#14532D] dark:bg-[#22C55E]/12 dark:border-[#4ADE80]/30 dark:text-[#86EFAC]'
+                  : 'bg-[#B4322A]/10 border-[#B4322A]/30 text-[#7F1D1D] dark:bg-[#EF4444]/12 dark:border-[#F87171]/30 dark:text-[#FCA5A5]'
               }`}
-            />
-            <span className="whitespace-nowrap">{liveStatus.label}</span>
+            >
+              <span
+                aria-hidden="true"
+                className={`h-2 w-2 rounded-full shrink-0 ${
+                  liveStatus.isOpen
+                    ? 'bg-[#1D7A46] dark:bg-[#4ADE80] animate-live-dot'
+                    : 'bg-[#B4322A] dark:bg-[#F87171]'
+                }`}
+              />
+              <span className="whitespace-nowrap">{liveStatus.compactLabel}</span>
+            </span>
           </div>
 
           {/* Desktop Navigation + Theme Toggle */}
