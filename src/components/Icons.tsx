@@ -88,9 +88,21 @@ export function StarSolidIcon(props: SVGProps<SVGSVGElement>) {
 
 export function ChatSupportIcon(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
-      <path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5c-1.15 0-2.24-.26-3.21-.72L4.5 19.5l1.22-4.46A7.46 7.46 0 0 1 5 11.5a7.5 7.5 0 1 1 15 0Z" />
-      <path d="M9.2 10.6h5.6M9.2 13.6h3.6" />
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.65"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      <path d="M12 2.75C6.89 2.75 2.75 6.66 2.75 11.48c0 1.82.6 3.51 1.62 4.91l-.96 3.86 4.02-.95c1.38.67 2.94 1.05 4.57 1.05 5.11 0 9.25-3.91 9.25-8.87S17.11 2.75 12 2.75Z" />
+      <circle cx="9.2" cy="13.8" r="1.45" />
+      <circle cx="14.8" cy="13.8" r="1.45" />
+      <path d="M10.2 12.7L14.8 7.8" />
+      <path d="M13.8 12.7L9.2 7.8" />
     </svg>
   );
 }

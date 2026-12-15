@@ -1,5 +1,5 @@
 import { type FormEvent, useEffect, useRef, useState } from 'react';
-import { buildWhatsAppUrl, BUSINESS } from '../data/business';
+import { buildWhatsAppUrl } from '../data/business';
 import {
   generateAssistantReply,
   getWelcomeReply,
@@ -110,9 +110,9 @@ export function SupportAssistant({ liveStatus }: SupportAssistantProps) {
             onClick={() => setIsOpen(true)}
             aria-label="Abrir atendimento da Samuka's Barbearia"
             data-testid="assistant-open-button"
-            className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#24140E] text-[#FAF7F2] dark:bg-[#E3D29A] dark:text-[#140C09] shadow-lg shadow-[#1C120E]/20 dark:shadow-black/40 ring-1 ring-[#A68238]/55 dark:ring-[#32221B] hover:scale-[1.03] active:scale-[0.98] transition-transform duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A68238] dark:focus-visible:outline-[#E3D29A]"
+            className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#1C0E0A] border-[1.5px] border-[#C9A44C] dark:border-[rgba(229,210,147,0.7)] text-[#F4EEC3] shadow-[0_8px_24px_rgba(0,0,0,0.45)] hover:border-[#F4EEC3] hover:-translate-y-0.5 active:translate-y-0 transition-[transform,border-color,box-shadow] duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A44C] dark:focus-visible:outline-[#F4EEC3]"
           >
-            <ChatSupportIcon className="h-6 w-6" />
+            <ChatSupportIcon className="w-7 h-7 text-[#F4EEC3]" />
           </button>
         )}
 
@@ -143,19 +143,12 @@ export function SupportAssistant({ liveStatus }: SupportAssistantProps) {
           {/* Fixed compact header (shrink-0, guaranteed light/dark contrast, single close button) */}
           <div className="shrink-0 flex items-center justify-between gap-2.5 px-3.5 py-2.5 bg-[#24140E] text-[#FAF7F2] dark:bg-[#140C09] dark:text-[#F5EFE4] border-b border-[#32221B]">
             <div className="flex items-center gap-2.5 min-w-0">
-              <img
-                src={BUSINESS.logoSrc}
-                alt={BUSINESS.name}
-                width={32}
-                height={32}
-                referrerPolicy="no-referrer"
-                onError={(e) => {
-                  if (!e.currentTarget.src.endsWith(BUSINESS.logoFallbackSrc)) {
-                    e.currentTarget.src = BUSINESS.logoFallbackSrc;
-                  }
-                }}
-                className="h-8 w-8 rounded-full aspect-square bg-[#1C0E0A] p-1 overflow-hidden object-contain ring-1 ring-[#C9A44C]/40 shrink-0"
-              />
+              <span
+                aria-hidden="true"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#1C0E0A] border border-[#C9A44C] dark:border-[rgba(229,210,147,0.7)] shrink-0"
+              >
+                <ChatSupportIcon className="w-5 h-5 text-[#F4EEC3]" />
+              </span>
               <div className="min-w-0">
                 <p className="text-[13px] font-semibold leading-tight text-[#FAF7F2] dark:text-[#F5EFE4]">
                   Atendimento Samuka&apos;s
